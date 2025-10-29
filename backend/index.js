@@ -1,120 +1,16 @@
-// import express from "express";
-// import bodyParser from "body-parser";
-// import dotenv from "dotenv";
-// import OpenAI from "openai";
-// import cors from 'cors';
-// import { getCollection } from "./db.js";
+import dotenv from 'dotenv'
+import express from 'express'
+import bodyParser from 'body-parser'
+import cors from 'cors'
+import { getCollection } from './db.js'
+import { GoogleGenerativeAI } from '@google/generative-ai'
 
-// dotenv.config();
-
-// const app = express();
-// app.use(bodyParser.json()); // ✅ To parse JSON request bodies
-// app.use(cors())
-// const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-
-// function buildAggragationPipeline(queryEmbedding) {
-//     return [
-//         {
-//             $vectorSearch: {
-//                 queryVector: queryEmbedding,
-//                 path: "embedding",
-//                 numCandidates: 10,
-//                 limit: 3,
-//                 index: "insurance_vector_index", // ✅ Make sure this matches your Atlas index name
-//             },
-//         },
-//         {
-//             $project: {
-//                 text: 1,
-//                 score: { $meta: "vectorSearchScore" },
-//             },
-//         },
-//     ]
-// }
-
-// async function getEmbeddings(query) {
-//     const embeddingResponse = await openai.embeddings.create({
-//         model: "text-embedding-3-small",
-//         input: query,
-//         dimensions: 512, // Optional but recommended for consistent setup
-//     });
-//     const queryEmbedding = embeddingResponse.data[0].embedding;
-//     return queryEmbedding || [];
-// }
-
-// async function getAnswerFromLLM(query, context) {
-//     const completion = await openai.chat.completions.create({
-//         model: "gpt-4o-mini",
-//         messages: [
-//             {
-//                 role: "system",
-//                 content: "You are a helpful and compassionate assistant that is a companion for OCD patients and answers questions based on the provided context.",
-//             },
-//             {
-//                 role: "user",
-//                 content: `Context:\n${context}\n\nQuestion: ${query}`,
-//             },
-//         ],
-//     });
-//     const answer = completion.choices[0].message.content;
-//     return answer;
-// }
-// // ✅ Ask endpoint - complete RAG pipeline
-// app.post("/ask", async (req, res) => {
-//     const { query } = req.body;
-//     if (!query) return res.status(400).json({ error: "Query is required" });
-
-//     try {
-//         // 1️⃣ Generate query embedding
-//         const queryEmbedding = await getEmbeddings(query);
-//         // 2️⃣ Search most relevant chunks from MongoDB
-//         const collection = await getCollection('medselfhelp_embeddings');
-//         const pipeline = buildAggragationPipeline(queryEmbedding);
-//         // R- Retrival Part
-//         const results = await collection.aggregate(pipeline).toArray();
-//         if (results.length === 0) {
-//             return res.json({ answer: "No relevant information found." });
-//         }
-//         // Combine top results into context
-//         const context = results.map((r) => r.text).join("\n\n");
-//         // 3️⃣ Send to GPT to generate final answer
-//         const answer = await getAnswerFromLLM(query, context);
-//         res.json({ answer });
-//     } catch (error) {
-//         console.error("❌ Error:", error);
-//         res.status(500).json({ error: error.message });
-//     }
-// });
-
-// // ✅ Start server
-// const PORT = process.env.PORT || 8080;
-// app.listen(PORT, () => console.log(`🚀 RAG server running on port ${PORT}`));
-
-
-
-
-
-
-
-
-import express from "express";
-import bodyParser from "body-parser";
-import dotenv from "dotenv";
-import OpenAI from "openai";
-import cors from "cors";
-import { getCollection } from "./db.js";
-
-dotenv.config();
-
+dotenv.config()
 const app = express();
-app.use(bodyParser.json());
 app.use(cors());
+app.use(bodyParser.json());
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-
-/**
- * Builds the vector search aggregation pipeline
- */
+const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY)
 function buildAggregationPipeline(queryEmbedding) {
   return [
     {
@@ -123,8 +19,8 @@ function buildAggregationPipeline(queryEmbedding) {
         path: "embedding",
         numCandidates: 200,
         limit: 10,
-        index: "medselfhelp_vector_index", // ✅ must match your Atlas index name
-        similarity: "cosine", // ensure this matches your Atlas index config
+        index: "medselfhelp_vector_index",
+        similarity: "cosine",
       },
     },
     {
@@ -136,100 +32,90 @@ function buildAggregationPipeline(queryEmbedding) {
         suggested_activity: 1,
         recommended_action_to_perform: 1,
         text: 1,
-        score: { $meta: "vectorSearchScore" },
+        score: {
+          $meta: "vectorSearchScore",
+        },
       },
     },
   ];
 }
 
-/**
- * Generate query embeddings
- */
 async function getEmbeddings(query) {
-  const embeddingResponse = await openai.embeddings.create({
-    model: "text-embedding-3-small",
-    input: query,
-    dimensions: 512
-  });
-  return embeddingResponse.data[0].embedding || [];
+  const model = genAI.getGenerativeModel({ model: "text-embedding-004" });
+  const result = await model.embedContent(query);
+  return result.embedding.values;
 }
 
-/**
- * Query the LLM using the top search results as context
- */
 async function getAnswerFromLLM(query, context) {
-  const completion = await openai.chat.completions.create({
-    model: "gpt-4o-mini",
-    messages: [
-      {
-        role: "system",
-        content:
-          "You are a compassionate companion chatbot that helps users with OCD by answering questions based on the provided context from . Avoid giving medical advice or diagnosis. User will either initiatie a chat to which you have to understand the situation of user and tell user to do the recommended_action_to_perform. if the the exercise_available is true then you have to suggest the suggested_activity name to user. If user asks any question related to ocd or mental health you have to answer them based on the context provided. If the context does not have any relevant information, politely inform the user that you couldn't find relevant information and suggest them to rephrase or ask something else.",
-      },
-      {
-        role: "user",
-        content: `Context:\n${context}\n\nQuestion: ${query}`,
-      },
-    ],
-  });
+  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+  const prompt = `
+You are a compassionate companion chatbot that helps users with OCD.
+Use only the context below to respond.
 
-  return completion.choices[0].message.content;
+Context:
+${context}
+
+Question:
+${query}
+
+Guidelines:
+- Avoid giving medical advice or diagnosis.
+- Understand user's situation and tell them to do the "recommended_action_to_perform".
+- If "suggested_activity" is available, suggest it.
+- If no relevant info found, say so politely.
+`;
+
+  const result = await model.generateContent(prompt);
+  const text = result.response.text();
+  return text;
 }
 
-/**
- * /ask endpoint — Full RAG pipeline
- */
 app.post("/ask", async (req, res) => {
   const { query } = req.body;
   if (!query) return res.status(400).json({ error: "Query is required" });
 
-  try {
-    // 1️⃣ Generate query embedding
-    const queryEmbedding = await getEmbeddings(query);
-    console.log(
-      "DEBUG: Query Embedding generated" +
-        (queryEmbedding.length
-          ? "with length " + queryEmbedding.length
-          : "but empty")
-    );
+    try {
+      const queryEmbedding = await getEmbeddings(query);
+      console.log(`Query Embedding looks like this: ${queryEmbedding} and type of queryEmbedding is `, typeof queryEmbedding)
 
-    // 2️⃣ Connect to MongoDB and run vector search
-    const collection = await getCollection("medselfhelp_embeddings"); // ✅ your handout collection
-    console.log("DEBUG: Collection obtained:", collection.collectionName);
-    const pipeline = buildAggregationPipeline(queryEmbedding);
-    //console.log("DEBUG: Aggregation pipeline:", JSON.stringify(pipeline, null, 2));
-    const results = await collection.aggregate(pipeline).toArray();
-    console.log(`DEBUG: Retrieved ${results.length} results from vector search`);
+      const collection = await getCollection("medselfhelp_embeddings");
+      console.log(`\nCollection name: ${collection.collectionName}`)
 
-    if (results.length === 0) {
-      return res.json({
-        answer:
-          "I couldn't find any relevant information for your question. Try rephrasing or asking something else.",
-      });
+      const pipeline = buildAggregationPipeline(queryEmbedding);
+      console.log(`pipeline looks like this ${pipeline} and typeof pipeline is `, typeof pipeline)
+      const results = await collection.aggregate(pipeline).toArray();
+      console.log(`Results look like this ${results} and typeof results is `, typeof results)
+
+      console.log(`DEBUG: Retrieved ${results.length} results`);
+
+      if (results.length === 0) {
+        return res.json({
+          answer:
+            "I couldn't find any relevant information for your question. Try rephrasing or asking something else.",
+        });
+      }
+
+      const context = results
+        .map(
+          (r) =>
+            `Title: ${r.title}\nSection: ${r.section}\nSituation: ${r.situation}\nWhat Helps: ${Array.isArray(r.what_helps) ? r.what_helps.join("; ") : r.what_helps}\nSuggested Activity: ${r.suggested_activity?.name || "N/A"
+            }\nRecommended Action: ${r.recommended_action_to_perform}\n\n`
+        )
+        .join("\n");
+
+      const answer = await getAnswerFromLLM(query, context);
+
+      res.json({ answer });
+    } catch (error) {
+      console.error("❌ Error:", error);
+      res.status(500).json({ error: error.message });
     }
-
-    // 3️⃣ Combine top results into a clean context
-    const context = results
-      .map(
-        (r) =>
-          `Title: ${r.title}\nSection: ${r.section}\nSituation: ${r.situation}\nWhat Helps: ${Array.isArray(r.what_helps) ? r.what_helps.join("; ") : r.what_helps}\nSuggested Activity: ${
-            r.suggested_activity?.name || "N/A"
-          }\nRecommended Action: ${r.recommended_action_to_perform}\n\n`
-      )
-      .join("\n");
-
-    // 4️⃣ Pass context + query to GPT model for answer
-    const answer = await getAnswerFromLLM(query, context);
-
-    res.json({ answer });
-  } catch (error) {
-    console.error("❌ Error:", error);
-    res.status(500).json({ error: error.message });
-  }
 });
 
 /**
- * Start the server
+ * Start server
  */
 const PORT = process.env.PORT || 8080;
-app.listen(PORT, () => console.log(`🚀 OCD Companion RAG server running on port ${PORT}`));
+app.listen(PORT, () =>
+  console.log(`🚀 OCD Companion RAG (Gemini) server running on port ${PORT}`)
+);

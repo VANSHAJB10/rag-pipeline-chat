@@ -1,14 +1,12 @@
 // scripts/generate_handout_embeddings.js
 import fs from "fs";
 import dotenv from "dotenv";
-import OpenAI from "openai";
+import { GoogleGenerativeAI } from '@google/generative-ai'
 import { closeConn, getCollection } from "../db.js"; // keep as your project uses
 
 dotenv.config();
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+const genAI = new GoogleGenerativeAI("AIzaSyAaFO2fHa6f-Ndc9c2WqzB8uRv2MDT_M0A");
 
 /**
  * Flatten a handout record (from the JSON we generated) into a single text blob
@@ -82,12 +80,10 @@ async function generateAndStoreEmbeddings() {
       const textChunk = flattenHandout(record);
 
       // call OpenAI embeddings
-      const response = await openai.embeddings.create({
-        model: "text-embedding-3-small",
-        input: textChunk,
-      });
+      const model = genAI.getGenerativeModel({ model: "text-embedding-004" });
+      const result = await model.embedContent(textChunk);
 
-      const embedding = response.data[0].embedding;
+      const embedding = result.embedding.values;
 
       // create doc with original fields + flattened text + embedding
       const doc = {
