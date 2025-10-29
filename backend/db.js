@@ -63,7 +63,6 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-// const uri = "mongodb+srv://ayanruzdan_db_user:aXekNqlmWLIOV6Gh@ragcluster.drd6egi.mongodb.net/?appName=ragcluster";
 const uri = process.env.MONGO_DB_URI
 const dbName = "rag";
 

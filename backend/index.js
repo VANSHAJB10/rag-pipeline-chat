@@ -10,7 +10,6 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
-// const genAI = new GoogleGenerativeAI("AIzaSyAaFO2fHa6f-Ndc9c2WqzB8uRv2MDT_M0A");
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY)
 function buildAggregationPipeline(queryEmbedding) {
   return [
