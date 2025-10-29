@@ -1,0 +1,301 @@
+[
+  {
+    "handout_number": 1,
+    "title": "Washing & Contamination Urges",
+    "section": "HANDOUT 1",
+    "situation": "Feeling compelled to wash hands, shower, or clean repeatedly due to fear of germs, illness, or “unclean” feelings.",
+    "common_thoughts": [
+      "My hands aren’t clean enough.",
+      "I could infect someone.",
+      "I can feel the dirt still there."
+    ],
+    "observable_signs": [
+      "Washing or sanitizing repeatedly.",
+      "Skin dryness or redness.",
+      "Avoiding public spaces or shared objects."
+    ],
+    "why_it_happens": "OCD creates false alarms — the brain’s threat system misfires. Each wash temporarily lowers anxiety, but also reinforces the false signal that danger is near.",
+    "what_helps": [
+      "ERP (Exposure & Response Prevention): Gradually touch low-risk surfaces and delay washing.",
+      "Cognitive Reframing: Ask, “What’s the actual risk right now?”",
+      "Mindfulness: Notice the urge as a thought, not a command."
+    ],
+    "suggested_activity": {
+      "name": "Delay & Notice",
+      "steps": [
+        "When the urge arises, set a 1-minute timer.",
+        "Count backward from 100 or breathe slowly (4 in, 6 out).",
+        "Rate anxiety (1–10).",
+        "After timer, decide whether to wash. Log your decision.",
+        "Over days, increase delay time."
+      ]
+    },
+    "exercise_available": true,
+    "recommended_action_to_perform": "Delay & Notice",
+    "note": "If skin breaks or anxiety feels overwhelming, stop and speak to a clinician."
+  },
+  {
+    "handout_number": 2,
+    "title": "Checking Locks, Switches & Safety",
+    "section": "HANDOUT 2",
+    "situation": "Urge to recheck doors, appliances, or switches again and again to prevent imagined harm.",
+    "common_thoughts": [
+      "What if the gas is still on?",
+      "If I don’t check, the house might burn.",
+      "I can’t leave until I’m sure."
+    ],
+    "observable_signs": [
+      "Rechecking items multiple times.",
+      "Running late or seeking reassurance."
+    ],
+    "why_it_happens": "Your brain mistakes doubt for danger. Each check gives relief—but teaches the brain to doubt again next time.",
+    "what_helps": [
+      "ERP: Lock or switch off once, then delay the next check.",
+      "Cognitive Experiment: Test—does harm actually occur when you don’t recheck?",
+      "Mindful Grounding: Engage your senses (5 things you see, 4 touch, 3 hear…)."
+    ],
+    "suggested_activity": {
+      "name": "One-Check Plan",
+      "steps": [
+        "Choose one object to check once.",
+        "Record time and say aloud, “It’s safe.”",
+        "Step away for 10 minutes.",
+        "Log anxiety level before and after.",
+        "Gradually extend time to 30, then 60 minutes."
+      ]
+    },
+    "exercise_available": true,
+    "recommended_action_to_perform": "One-Check Plan",
+    "note": "If safety truly feels at risk, involve a responsible adult before practicing."
+  },
+  {
+    "handout_number": 3,
+    "title": "Order, Symmetry & ‘Just Right’ Feelings",
+    "section": "HANDOUT 3",
+    "situation": "Feeling intense discomfort when objects, numbers, or movements aren’t symmetrical or “even.”",
+    "common_thoughts": [
+      "This side feels wrong.",
+      "Something bad will happen if it’s uneven.",
+      "I can’t relax until it’s perfect."
+    ],
+    "observable_signs": [
+      "Rearranging or repeating until it feels “just right.”",
+      "Irritability if interrupted."
+    ],
+    "why_it_happens": "The brain over-links “rightness” with safety or control. Resisting the urge helps weaken that false link.",
+    "what_helps": [
+      "ERP: Leave one item slightly off-center.",
+      "Cognitive Reappraisal: Ask, “Would anything real change if I stop now?”",
+      "Mindful Acceptance: Breathe through the discomfort, rate the intensity, watch it fade."
+    ],
+    "suggested_activity": {
+      "name": "Accept the Imperfect",
+      "steps": [
+        "Deliberately leave one thing uneven.",
+        "Set a 2-minute timer—don’t fix it.",
+        "Track urge level (1–10).",
+        "Increase timer over time."
+      ]
+    },
+    "exercise_available": true,
+    "recommended_action_to_perform": "Accept the Imperfect",
+    "note": "If distress rises above 8/10, pause and consult a therapist."
+  },
+  {
+    "handout_number": 4,
+    "title": "Intrusive Harm Thoughts",
+    "section": "HANDOUT 4",
+    "situation": "Unwanted thoughts of harming oneself or others, despite no intention to do so.",
+    "common_thoughts": [
+      "What if I stab someone?",
+      "What if I lose control?",
+      "If I think it, I might do it."
+    ],
+    "observable_signs": [
+      "Avoiding knives or people.",
+      "Seeking reassurance.",
+      "Intense guilt."
+    ],
+    "why_it_happens": "Intrusive thoughts are ego-dystonic — the opposite of your values. The more you fear them, the stronger they feel.",
+    "what_helps": [
+      "Labeling: “This is an intrusive thought, not a plan.”",
+      "ERP (Imaginal): Gently imagine feared scenario under guidance, learning to sit with anxiety.",
+      "Mindfulness: Let thoughts pass without engaging."
+    ],
+    "suggested_activity": {
+      "name": "Name the Thought",
+      "steps": [
+        "Write down the thought exactly as it appears.",
+        "Label it “Intrusive thought — not action.”",
+        "Read it aloud calmly once.",
+        "Do 3-minute breathing.",
+        "Rate anxiety before/after."
+      ]
+    },
+    "exercise_available": true,
+    "recommended_action_to_perform": "Name the Thought",
+    "note": "If you ever feel unsafe or fear you might act, seek help immediately—contact a family member, therapist, or emergency service."
+  },
+  {
+    "handout_number": 5,
+    "title": "Reassurance-Seeking",
+    "section": "HANDOUT 5",
+    "situation": "Needing constant reassurance from family, friends, or online sources.",
+    "common_thoughts": [
+      "Are you sure I did that right?",
+      "Tell me again—it’s safe?",
+      "What if you’re wrong?"
+    ],
+    "observable_signs": [
+      "Frequent texting or asking the same question.",
+      "Temporary relief followed by renewed doubt."
+    ],
+    "why_it_happens": "Reassurance reduces anxiety for a moment but teaches the brain that doubt is dangerous.",
+    "what_helps": [
+      "Response Prevention: Delay asking for reassurance.",
+      "Cognitive Script: Read pre-written affirmations instead of asking.",
+      "Self-Trust Practice: Remind yourself of past successes."
+    ],
+    "suggested_activity": {
+      "name": "Delay the Ask",
+      "steps": [
+        "When urge to ask arises, set 30-minute timer.",
+        "Write question in a journal.",
+        "Do a grounding activity during delay.",
+        "After timer, rate if anxiety lowered."
+      ]
+    },
+    "exercise_available": true,
+    "recommended_action_to_perform": "Delay the Ask",
+    "note": "If reassurance seeking affects relationships or school, consult a therapist to build self-validation strategies."
+  },
+  {
+    "handout_number": 6,
+    "title": "Hoarding & Difficulty Discarding",
+    "section": "HANDOUT 6",
+    "situation": "Fear of discarding items that may be “needed later.”",
+    "common_thoughts": [
+      "I might need this someday.",
+      "Throwing it away feels wrong.",
+      "It’s part of me."
+    ],
+    "observable_signs": [
+      "Cluttered spaces, distress at disposal."
+    ],
+    "why_it_happens": "Possessions become tied to identity and safety. Avoidance prevents learning that discarding is tolerable.",
+    "what_helps": [
+      "Graded Exposure: Start small—discard one paper, one item daily.",
+      "Cognitive Testing: “What happened the last time I let go?”",
+      "Organization Aid: Separate items into Keep / Donate / Recycle boxes."
+    ],
+    "suggested_activity": {
+      "name": "Box & Wait",
+      "steps": [
+        "Choose 3 low-value items.",
+        "Place in box, seal, mark “Open in 30 days.”",
+        "Track anxiety day 1, week 2, week 4.",
+        "If unused after 30 days, donate."
+      ]
+    },
+    "exercise_available": true,
+    "recommended_action_to_perform": "Box & Wait",
+    "note": "If home becomes unsafe or unhygienic, involve family and professional organizers/therapists trained in hoarding disorder."
+  },
+  {
+    "handout_number": 7,
+    "title": "General Mindfulness for OCD",
+    "section": "HANDOUT 7",
+    "situation": "To develop awareness of urges and delay compulsions safely.",
+    "common_thoughts": [],
+    "observable_signs": [],
+    "why_it_happens": "Mindfulness isn’t meant to stop thoughts—it helps you relate to them differently.",
+    "what_helps": [
+      "3-Minute Breathing Space (from MBSR): Sit upright, eyes closed.",
+      "Minute 1: Notice thoughts, feelings, and sensations without judgment.",
+      "Minute 2: Focus on breath—air moving in and out.",
+      "Minute 3: Expand awareness to entire body.",
+      "Use before or during exposures to lower physiological arousal."
+    ],
+    "suggested_activity": {
+      "name": "3-Minute Breathing Space",
+      "steps": [
+        "Sit upright, eyes closed.",
+        "Notice thoughts and sensations.",
+        "Focus on breathing.",
+        "Expand awareness to entire body."
+      ]
+    },
+    "exercise_available": true,
+    "recommended_action_to_perform": "3-Minute Breathing Space",
+    "note": "Mindfulness improves emotional regulation and complements ERP."
+  },
+  {
+    "handout_number": 8,
+    "title": "Mental Contamination (Feeling “Dirty” Inside)",
+    "section": "HANDOUT 8",
+    "situation": "Feeling contaminated inside after interactions, memories, or thoughts.",
+    "common_thoughts": [
+      "I feel contaminated after that conversation.",
+      "Their negative energy is on me.",
+      "Even though I showered, I still feel unclean."
+    ],
+    "observable_signs": [
+      "Avoiding people or memories linked to “contamination.”",
+      "Excessive washing, prayer, or mental cleansing rituals.",
+      "Emotional distress (shame, disgust)."
+    ],
+    "why_it_happens": "The brain misinterprets emotional discomfort as physical contamination.",
+    "what_helps": [
+      "ERP: Imagine the contaminating situation and sit with the feeling.",
+      "Cognitive Reframing: Remind yourself that emotions ≠ dirt.",
+      "Mindfulness: Notice sensations in the body without judging."
+    ],
+    "suggested_activity": {
+      "name": "Mind Clean, Not Body",
+      "steps": [
+        "Sit comfortably and close eyes.",
+        "Visualize the person/event that triggers contamination.",
+        "Instead of washing, breathe through the discomfort for 2 minutes.",
+        "Say aloud: “This feeling will pass without washing.”",
+        "Rate distress (1–10) before and after."
+      ]
+    },
+    "exercise_available": true,
+    "recommended_action_to_perform": "Mind Clean, Not Body",
+    "note": "If distress persists or you experience panic, pause and ground yourself using the 5-4-3-2-1 sensory method."
+  },
+  {
+    "handout_number": 9,
+    "title": "Relationship OCD (ROCD)",
+    "section": "HANDOUT 9",
+    "situation": "Persistent doubt or anxiety about one’s feelings or relationship suitability.",
+    "common_thoughts": [
+      "Do I really love my partner?",
+      "What if I’m not good enough for them?",
+      "Maybe this isn’t the right relationship."
+    ],
+    "observable_signs": [
+      "Repeatedly analyzing feelings for partner.",
+      "Comparing relationships.",
+      "Seeking reassurance (“Do you love me?”)."
+    ],
+    "why_it_happens": "OCD attaches to what matters most—love, morality, safety—and amplifies doubt.",
+    "what_helps": [
+      "ERP: Refrain from reassurance and analysis; sit with uncertainty.",
+      "Cognitive Reappraisal: Understand that love isn’t measured by constant certainty.",
+      "Mindfulness: Observe doubt as a mental event, not a signal to act."
+    ],
+    "suggested_activity": {
+      "name": "Let Uncertainty Sit",
+      "steps": [
+        "When doubt arises, write it in a note.",
+        "Label it “Just a thought.”",
+        "Wait 15 minutes before reacting.",
+        "Focus attention on an external task."
+      ]
+    },
+    "exercise_available": true,
+    "recommended_action_to_perform": "Let Uncertainty Sit",
+    "note": "If uncertainty causes distress, practice under therapist guidance."
+  }
+]
